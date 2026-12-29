@@ -178,8 +178,8 @@ nav,.tools>.tool:first-child,.tools>.tool:nth-child(2){display:none}.smallNav{di
 .bar>span{gap:6px}.bar>span:before,.bar>span:after{display:none}.locale{font-size:11px;gap:4px}.locale svg:first-child{display:none}
 .brand img:first-child{width:32px}.brand img+img{width:85px}.nav{height:65px}
 .smallNav,.tools{gap:9px}.tool svg{width:21px}
-.hero{height:auto;display:block;text-align:center;padding:38px 0 0;background:#fbefe3}
-.scene{position:relative;display:block;width:100%;height:61vw;max-height:350px;object-position:99% 55%;z-index:0;margin-top:-3px;mask-image:linear-gradient(transparent,#000 22%)}
+.hero{height:auto;display:block;text-align:center;padding:0 0 34px;background:#fbefe3}
+.scene{position:relative;display:block;width:100%;height:61vw;max-height:350px;object-position:99% 55%;z-index:0;margin:0 auto 16px;mask-image:linear-gradient(#000 86%,transparent)}
 .copy,[dir=rtl] .copy{margin:0 auto;width:91%;position:relative;z-index:1;text-align:center}
 .kicker{font-size:10px}.copy .kicker{justify-content:center}.copy .kicker:after{content:"";height:1px;background:var(--gold);width:25px}
 .copy h1{font-size:clamp(48px,13.5vw,72px);line-height:.99;margin:15px 0}
@@ -225,3 +225,12 @@ dialog:has(.enlarged) h2{font-size:24px}
 .art.enlarged{background:white}
 .art.enlarged>.photo{width:100%;height:100%;mix-blend-mode:normal}
 .art.enlarged>.photo img{object-fit:contain}
+
+.player{position:relative;background:#2b0711;isolation:isolate}
+.pd .player{margin-top:22px}.pd .player video{margin-top:0}
+.startFilm{position:absolute;inset:0;height:100%;width:100%;background:transparent;display:block}
+.startFilm[hidden]{display:none}
+.startFilm span{display:grid;place-items:center;position:absolute;bottom:6%;left:7.1%;width:clamp(32px,11%,64px);aspect-ratio:1;border-radius:50%;background:#580e21;color:#ffecd0;box-shadow:0 2px 8px #26051024;transition:transform .2s,background .2s}
+.startFilm span:before{content:'';width:31%;aspect-ratio:.87;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);margin-left:6%}
+.startFilm:hover span,.startFilm:focus-visible span{background:#803449;transform:scale(1.1)}
+.startFilm:focus-visible{outline:2px solid #d39d59;outline-offset:3px}

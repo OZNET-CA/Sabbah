@@ -66,12 +66,16 @@ const available=()=>items.filter(p=>p.enabled)
 const section=(k,list)=>`<section class="selection"><div class="title"><h2>${h(t(k))}</h2>${link('viewall','shop','under')}</div>${grid(list.filter(p=>p?.enabled))}</section>`
 const film=p=>{
  const poster=/^(noor|case|safa)\.mp4$/.test(p.video)?p.video.replace('.mp4','-cover.webp'):''
- return `<video aria-label="${h(p.name)} · Sabbah" playsinline controls preload="none" ${poster?'poster="'+(typeof previewAssets!=='undefined'?previewAssets[poster]:poster)+'"':''} src="${previewAssets[p.video]}"></video>`
+ return `<div class="player"><video aria-label="${h(p.name)} · Sabbah" playsinline preload="none" ${poster?'poster="'+(typeof previewAssets!=='undefined'?previewAssets[poster]:poster)+'"':''} src="${previewAssets[p.video]}"></video><button type="button" class="startFilm" data-a="play" aria-label="${h(t('playFilm'))} · ${label(p)}"><span aria-hidden="true"></span></button></div>`
 }
 const cinema=()=>{let list=available().filter(p=>p.video)
  if(!list.length)return ''
  return `<section class="films"><div class="title"><h2>${h(t('films'))}</h2>${link('viewall','shop','under')}</div><div class="reels">${list.map(p=>`<article>${film(p)}<h3><a href="#p/${h(p.id)}">${label(p)} <span aria-hidden="true">${lang==='ar'||lang==='ur'?'↖':'↗'}</span></a></h3></article>`).join('')}</div></section>`
 }
+document.addEventListener('ended',e=>{
+ const v=e.target
+ if(v.tagName==='VIDEO'&&v.nextElementSibling?.classList.contains('startFilm')){v.controls=false;v.nextElementSibling.hidden=false;v.currentTime=0}
+},true)
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true)
 function home(){
  return `<section class="hero"><img class="scene" src="hero.webp" fetchpriority="high" alt="Sabbah"><div class="copy"><div class="kicker">${t('eyebrow')}</div>
@@ -251,6 +255,12 @@ async function action(a,id,element){
   if(me)await api('wish',{id});else {wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];localStorage.sbwish=JSON.stringify(wish)}
   shell();if(page==='wishlist')main.innerHTML=pack('wishlist',grid(available().filter(p=>wish.includes(p.id))))
   else element.classList.toggle('red',wish.includes(id));break}
+ case 'play':{
+  const v=element.previousElementSibling
+  try{v.controls=true;element.hidden=true;await v.play();v.focus({preventScroll:true})}
+  catch(e){element.hidden=false;v.controls=false;throw e}
+  break
+ }
  case 'enlarge':{
   const p=item(id)
   drawer(p.name,'<div class="art enlarged">'+picture(p,activePic)+'</div>');break

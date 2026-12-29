@@ -148,3 +148,5 @@ words.films=['The collection in motion','La collection en mouvement','المجم
 words.devNotice=['Boutique preview · Sample details only','Aperçu de la boutique · Données fictives uniquement','متجر تجريبي · استخدم بيانات وهمية فقط','Dukaan tijaabo ah · Xog tijaabo ah keliya','آزمائشی اسٹور · صرف فرضی معلومات درج کریں']
 words.demoNote=['Please use sample details only. Accounts and orders reset on reload.','Utilisez des données fictives. Les comptes et commandes sont effacés au rechargement.','استخدم بيانات وهمية فقط. تُحذف الحسابات والطلبات عند إعادة تحميل الصفحة.','Adeegso xog tijaabo ah oo keliya. Akoonnada iyo dalabyadu way tirmayaan marka bogga dib loo soo geliyo.','صرف فرضی معلومات استعمال کریں۔ صفحہ دوبارہ لوڈ کرنے پر اکاؤنٹس اور آرڈر حذف ہو جائیں گے۔']
 words.zoom=['Enlarge photo','Agrandir la photo','تكبير الصورة','Weynee sawirka','تصویر بڑی کریں']
+
+words.playFilm=['Play video','Lire la vidéo','تشغيل الفيديو','Daawo muuqaalka','ویڈیو چلائیں']
